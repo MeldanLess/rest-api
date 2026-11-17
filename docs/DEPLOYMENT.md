@@ -49,11 +49,11 @@ sudo chown "$USER" /opt/applytrack
 git clone https://github.com/MeldanLess/rest-api.git /opt/applytrack
 cd /opt/applytrack
 
-cp deploy/env.production.example env.production
+cp deploy/.env.example .env
 cp deploy/docker-compose.prod.yml .
 ```
 
-Заполните `env.production`:
+Заполните `.env`:
 
 | Переменная | Откуда взять |
 |---|---|
@@ -65,12 +65,14 @@ cp deploy/docker-compose.prod.yml .
 Потом защитите файл — в нём пароль от базы и ключ подписи:
 
 ```bash
-chmod 600 env.production
+chmod 600 .env
 ```
 
-> Файл называется `env.production` и лежит **в корне репозитория**, а не в
-> `deploy/`: боевой compose-файл копируется в корень (`cp deploy/docker-compose.prod.yml .`)
-> и ищет переменные окружения по пути `./env.production`. Если положить файл
+> Файл называется `.env` и лежит **в корне репозитория**, а не в `deploy/`:
+> боевой compose-файл копируется в корень (`cp deploy/docker-compose.prod.yml .`)
+> и берёт переменные для подстановки `${ПЕРЕМЕННАЯ}` из файла `.env` в
+> корне. Файл с другим именем попал бы только внутрь контейнера — и
+> подстановка осталась бы пустой. Если положить файл
 > в `deploy/`, compose не найдёт его и не запустится.
 
 ## 3. База данных

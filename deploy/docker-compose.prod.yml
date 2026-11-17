@@ -14,8 +14,12 @@ services:
     image: postgres:16-alpine
     container_name: applytrack-db
     restart: unless-stopped
+    # Файл `.env` в корне репозитория читается compose дважды: сам compose берёт
+    # из него значения для подстановки `${ПЕРЕМЕННАЯ}`, а `env_file` отдаёт их
+    # контейнеру. Файл с другим именем работал бы только наполовину: в
+    # контейнер переменные попали бы, а в подстановку — нет.
     env_file:
-      - ./env.production
+      - ./.env
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -36,7 +40,7 @@ services:
     container_name: applytrack-api
     restart: unless-stopped
     env_file:
-      - ./env.production
+      - ./.env
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       ENVIRONMENT: production
