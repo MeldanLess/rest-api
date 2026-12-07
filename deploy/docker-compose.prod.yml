@@ -36,6 +36,9 @@ services:
     # Без `ports:` — попасть внутрь можно только из контейнера API в этой сети.
 
   api:
+    # Пока образ не опубликован в реестре, его нужно собрать на сервере:
+    #   docker compose -f docker-compose.prod.yml build api
+    build: .
     image: ${API_IMAGE:-applytrack-api:latest}
     container_name: applytrack-api
     restart: unless-stopped

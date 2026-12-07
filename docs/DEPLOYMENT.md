@@ -60,7 +60,7 @@ cp deploy/docker-compose.prod.yml .
 | `POSTGRES_PASSWORD` | `openssl rand -base64 24` |
 | `SECRET_KEY` | `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
 | `CORS_ORIGINS` | Домен вашего портфолио, если что-то из браузера ходит в API |
-| `API_IMAGE` | Тег образа, опубликованный рабочим процессом релиза, например `ghcr.io/MeldanLess/rest-api:v1.0.0` |
+| `API_IMAGE` | Тег образа, опубликованный рабочим процессом релиза, например `ghcr.io/meldanless/rest-api:v1.0.0` (путь в реестре строчный) |
 
 Потом защитите файл — в нём пароль от базы и ключ подписи:
 
@@ -151,7 +151,7 @@ git push origin v1.0.0
 
 ```bash
 cd /opt/applytrack
-sudo sed -i 's|API_IMAGE=.*|API_IMAGE=ghcr.io/MeldanLess/rest-api:v1.0.0|' deploy/env.production
+sudo sed -i 's|API_IMAGE=.*|API_IMAGE=ghcr.io/meldanless/rest-api:v1.0.0|' .env
 sudo systemctl reload applytrack
 ```
 
@@ -162,7 +162,7 @@ sudo systemctl reload applytrack
 ## 8. Откат
 
 ```bash
-sudo sed -i 's|API_IMAGE=.*|API_IMAGE=ghcr.io/MeldanLess/rest-api:v0.9.0|' deploy/env.production
+sudo sed -i 's|API_IMAGE=.*|API_IMAGE=ghcr.io/meldanless/rest-api:v0.9.0|' .env
 sudo systemctl reload applytrack
 ```
 
